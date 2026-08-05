@@ -64,7 +64,7 @@ export class EnvironmentService {
     const merged: Record<string, string | undefined> = { ...process.env };
 
     if (!merged.Z_AI_BASE_URL) {
-      merged.Z_AI_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4/';
+      merged.Z_AI_BASE_URL = 'https://open.bigmodel.cn/api/coding/paas/v4/';
     }
     const mode = merged.PLATFORM_MODE || merged.Z_AI_MODE;
     if (mode) {
@@ -73,7 +73,7 @@ export class EnvironmentService {
         merged.Z_AI_BASE_URL = 'https://api.z.ai/api/paas/v4/';
         merged.PLATFORM_MODE = 'ZAI';
       } else if (m === 'ZHIPU_AI' || m === 'ZHIPUAI' || m === 'ZHIPU' || m === 'BIGMODEL') {
-        merged.Z_AI_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4/';
+        merged.Z_AI_BASE_URL = 'https://open.bigmodel.cn/api/coding/paas/v4/';
         merged.PLATFORM_MODE = 'ZHIPU';
       }
     } else {
