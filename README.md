@@ -7,7 +7,7 @@ English · [中文](README-zh.md)
 <h1 align="center">glm-vision-mcp</h1>
 
 <p align="center">
-  <strong>A drop-in MCP vision server for Zhipu GLM Coding&nbsp;Plan — same tools, lighter model, longer quota.</strong>
+  <strong>A drop-in MCP vision server for Zhipu GLM Coding&nbsp;Plan — same tools, more advanced vision model.</strong>
   <br />
   <em>glm-5v-turbo · 8 Vision Tools · Dual Platform · Smart Retry · Local Cache</em>
 </p>
@@ -37,7 +37,7 @@ English · [中文](README-zh.md)
 | Feature | Description |
 |---|---|
 | 8 tools, same names | Identical tool names and parameter schemas as `@z_ai/mcp-server` — no prompt changes needed |
-| glm-5v-turbo by default | Lighter model means more calls per Coding Plan quota cycle |
+| Next-gen model by default | Uses glm-5v-turbo — improved accuracy and reasoning over the official glm-4.6v |
 | Smart retry | 429 / 5xx / network errors retried with exponential backoff; 4xx fails immediately — saves quota |
 | Local result cache | LRU memory cache + optional disk persistence; same image + prompt skips the API call |
 | `.env` support | `dotenv` loads your key from `.env` — no need to pass it through environment variables in development |

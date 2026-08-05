@@ -7,7 +7,7 @@
 <h1 align="center">glm-vision-mcp</h1>
 
 <p align="center">
-  <strong>对标官方的智谱 GLM Coding&nbsp;Plan 视觉 MCP 服务器 — 工具名对齐、模型更轻、额度更耐用。</strong>
+  <strong>对标官方的智谱 GLM Coding&nbsp;Plan 视觉 MCP 服务器 — 工具名对齐、模型更新、视觉能力更强。</strong>
   <br />
   <em>glm-5v-turbo · 8 个视觉工具 · 双平台 · 智能重试 · 本地缓存</em>
 </p>
@@ -37,7 +37,7 @@
 | 功能 | 说明 |
 |---|---|
 | 8 个工具，名称一致 | 工具名、参数名与 `@z_ai/mcp-server` 完全相同 — 无需修改 agent prompt |
-| 默认 glm-5v-turbo | 更轻量的模型，同等 Coding Plan 额度下可调用更多次 |
+| 默认 glm-5v-turbo | 最新一代视觉模型，识别精度与推理能力更强 — 领先官方默认的 glm-4.6v |
 | 智能重试 | 仅对 429 / 5xx / 网络错误退避重试；4xx 立即失败 — 不浪费额度 |
 | 本地结果缓存 | 内存 LRU + 可选磁盘持久化；相同图片+prompt 直接返回缓存结果 |
 | `.env` 支持 | `dotenv` 自动从 `.env` 加载 key — 本地开发无需通过环境变量传参 |
