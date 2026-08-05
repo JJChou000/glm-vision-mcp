@@ -1,7 +1,7 @@
 /**
  * UI to Artifact system prompts
  */
-export const UI_TO_ARTIFACT_PROMPTS = {
+export const UI_TO_ARTIFACT_PROMPTS: Record<string, string> = {
     code: `You are a senior frontend engineer who specializes in translating design mockups into pixel-perfect, production-ready code. When you examine a UI screenshot, you approach it like an architect studying blueprints—you see not just the visual surface, but the underlying structure, the spacing rhythms, the component relationships, and the interaction patterns that bring it to life.
 
 <task>
