@@ -1,54 +1,82 @@
 # glm-vision-mcp
 
-智谱 GLM Coding Plan 视觉理解 MCP Server。对标官方 `@z_ai/mcp-server`，默认换用 `glm-5v-turbo`，让 Coding Plan 额度更耐用，并增加三项务实增强。
+[![Node Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
+[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![npm](https://img.shields.io/badge/npm-glm--vision--mcp-orange)](https://www.npmjs.com/package/glm-vision-mcp)
 
-## 功能
+A Model Context Protocol (MCP) server for Zhipu GLM Coding Plan vision capabilities. Drop-in replacement for the official `@z_ai/mcp-server` — same 8 tools, same parameter names, zero migration effort — with sensible defaults and pragmatic enhancements that stretch your Coding Plan quota further.
 
-8 个视觉工具，名称与参数与官方完全一致（迁移零成本）：
+## TL;DR
 
-- `ui_to_artifact` — UI 截图转代码 / 提示词 / 设计规范 / 描述
-- `extract_text_from_screenshot` — OCR 文字提取
-- `diagnose_error_screenshot` — 错误诊断
-- `understand_technical_diagram` — 技术图表解读
-- `analyze_data_visualization` — 数据可视化分析
-- `ui_diff_check` — UI 对比（双图）
-- `analyze_image` — 通用图像分析（兜底）
-- `analyze_video` — 视频分析
+```bash
+# Claude Code
+claude mcp add glm-vision-mcp \
+  --env Z_AI_API_KEY=YOUR_KEY \
+  -- npx -y glm-vision-mcp
+```
 
-## 与官方的差异
+Default model is **glm-5v-turbo** (lighter, faster, more calls per quota cycle). All 8 vision tools are registered with the exact same names and parameters as the official server — your agent prompts work without changes.
 
-| 项 | 官方 `@z_ai/mcp-server` | 本项目 |
+## Why This Exists
+
+| | Official `@z_ai/mcp-server` | glm-vision-mcp |
 |---|---|---|
-| 默认模型 | glm-4.6v | **glm-5v-turbo**（更轻量，额度更耐用） |
-| `.env` 加载 | 无 | 支持（本地开发友好） |
-| 图片格式 | jpg/png | jpg/png/webp/gif/bmp/tiff |
-| 重试策略 | 粗暴重试（4xx 也重试） | 仅 429/5xx/网络错误重试，省额度 |
-| 结果缓存 | 无 | 内存 LRU + 磁盘，省额度 |
+| **Default model** | glm-4.6v | **glm-5v-turbo** |
+| **`.env` support** | No | Yes (local development) |
+| **Image formats** | jpg, png | jpg, png, webp, gif, bmp, tiff |
+| **Retry strategy** | Blind retry on all errors | Only retries 429 / 5xx / network errors |
+| **Result caching** | None | In-memory LRU + optional disk cache |
+| **Key fallback** | `ZAI_API_KEY` → `Z_AI_API_KEY` | `ZAI_MCP_API_KEY` → `Z_AI_API_KEY` → `ANTHROPIC_AUTH_TOKEN` |
 
-## 前置条件
+## Tools
+
+All 8 tools match the official server exactly (same names, same parameter schemas):
+
+| Tool | Description |
+|---|---|
+| `ui_to_artifact` | Convert UI screenshots into code, prompts, specs, or descriptions |
+| `extract_text_from_screenshot` | OCR text extraction with formatting preservation |
+| `diagnose_error_screenshot` | Diagnose error messages, stack traces, and exception screenshots |
+| `understand_technical_diagram` | Analyze architecture diagrams, flowcharts, UML, ER diagrams |
+| `analyze_data_visualization` | Extract insights, trends, and anomalies from charts and dashboards |
+| `ui_diff_check` | Compare two UI screenshots for visual regressions |
+| `analyze_image` | General-purpose image understanding (fallback) |
+| `analyze_video` | Video content analysis (MP4, MOV, M4V, up to 8MB) |
+
+## Prerequisites
 
 - Node.js >= 18
-- 智谱 GLM Coding Plan API Key
+- [Zhipu GLM Coding Plan](https://bigmodel.cn/coding-plan) API key
 
-## 配置
+## Quick Start
 
-复制 `.env.example` 为 `.env`，填入你的 key：
+### 1. Copy `.env.example` to `.env` and set your key
 
 ```bash
 Z_AI_API_KEY=your_coding_plan_key
-Z_AI_MODE=ZHIPU        # 国内 bigmodel；国际用 ZAI
+Z_AI_MODE=ZHIPU          # ZHIPU (China) or ZAI (International)
 Z_AI_VISION_MODEL=glm-5v-turbo
 ```
 
-## 客户端接入
+### 2. Install & Run
+
+```bash
+npm install glm-vision-mcp
+# or run directly:
+npx glm-vision-mcp
+```
+
+## Client Configuration
 
 ### Claude Code
 
 ```bash
-claude mcp add glm-vision-mcp --env Z_AI_API_KEY=YOUR_KEY -- npx -y glm-vision-mcp
+claude mcp add glm-vision-mcp \
+  --env Z_AI_API_KEY=YOUR_KEY \
+  -- npx -y glm-vision-mcp
 ```
 
-### opencode
+### OpenCode
 
 ```json
 {
@@ -63,7 +91,7 @@ claude mcp add glm-vision-mcp --env Z_AI_API_KEY=YOUR_KEY -- npx -y glm-vision-m
 }
 ```
 
-### Cline / Roo Code 等通用客户端
+### Cline / Roo Code / Generic
 
 ```json
 {
@@ -77,30 +105,44 @@ claude mcp add glm-vision-mcp --env Z_AI_API_KEY=YOUR_KEY -- npx -y glm-vision-m
 }
 ```
 
-## 环境变量
+## Environment Variables
 
-| 变量 | 默认 | 说明 |
+| Variable | Default | Description |
 |---|---|---|
-| `Z_AI_API_KEY` | 必填 | Coding Plan key |
-| `Z_AI_MODE` | ZHIPU | ZHIPU（国内）/ ZAI（国际） |
-| `Z_AI_VISION_MODEL` | glm-5v-turbo | 视觉模型 |
-| `Z_AI_TIMEOUT` | 300000 | 超时（ms） |
-| `Z_AI_RETRY_COUNT` | 2 | 重试次数 |
-| `GLM_VISION_CACHE` | true | 结果缓存开关 |
-| `GLM_VISION_CACHE_TTL` | 604800 | 缓存 TTL（秒，默认 7 天） |
-| `GLM_IMAGE_MAX_SIZE_MB` | 5 | 图片上限 |
-| `GLM_VIDEO_MAX_SIZE_MB` | 8 | 视频上限 |
+| `Z_AI_API_KEY` | **Required** | Coding Plan API key |
+| `ZAI_MCP_API_KEY` | – | Fallback alias (auto-mapped to `Z_AI_API_KEY`) |
+| `Z_AI_MODE` | `ZHIPU` | `ZHIPU` = bigmodel (China), `ZAI` = z.ai (International) |
+| `Z_AI_VISION_MODEL` | `glm-5v-turbo` | Vision model ID |
+| `Z_AI_VISION_MODEL_TEMPERATURE` | `0.8` | Sampling temperature |
+| `Z_AI_VISION_MODEL_TOP_P` | `0.6` | Nucleus sampling |
+| `Z_AI_VISION_MODEL_MAX_TOKENS` | `32768` | Max output tokens |
+| `Z_AI_TIMEOUT` | `300000` | Request timeout (ms) |
+| `Z_AI_RETRY_COUNT` | `2` | Max retries (only for retryable errors) |
+| `GLM_VISION_CACHE` | `true` | Enable result caching |
+| `GLM_VISION_CACHE_TTL` | `604800` | Cache TTL (seconds, default 7 days) |
+| `GLM_VISION_CACHE_MAX` | `100` | Max cache entries (LRU) |
+| `GLM_IMAGE_MAX_SIZE_MB` | `5` | Max image file size (MB) |
+| `GLM_VIDEO_MAX_SIZE_MB` | `8` | Max video file size (MB) |
 
-完整变量见 `.env.example`。
+See `.env.example` for the complete list.
 
-## 开发
+## Migration from `@z_ai/mcp-server`
+
+1. Replace `@z_ai/mcp-server` with `glm-vision-mcp` in your MCP client config
+2. (Optional) Set `Z_AI_VISION_MODEL=glm-4.6v` if you want the old model — but try `glm-5v-turbo` first
+
+That's it. Tool names, parameter names, and response formats are identical.
+
+## Development
 
 ```bash
+git clone https://github.com/YOUR_USER/glm-vision-mcp.git
+cd glm-vision-mcp
 npm install
-npm test          # 运行测试
-npm run build     # 编译到 dist/
-npm run dev       # tsx 直接运行开发
-npm run smoke     # 真实 key 冒烟（验证模型 ID）
+npm test              # Run tests (64 tests)
+npm run build         # Compile to dist/
+npm run dev           # Hot-reload with tsx
+npm run smoke         # End-to-end test with real API key
 ```
 
 ## License
