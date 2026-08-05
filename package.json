@@ -1,0 +1,35 @@
+{
+  "name": "glm-vision-mcp",
+  "version": "0.1.0",
+  "description": "智谱 GLM Coding Plan 视觉理解 MCP Server，对标官方 @z_ai/mcp-server",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "glm-vision-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod 755 dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mcp", "glm", "vision", "zhipu", "zai"],
+  "license": "MIT",
+  "files": ["dist", "README.md"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^2.1.0"
+  }
+}
