@@ -1,72 +1,64 @@
-# glm-vision-mcp
+<div align="right">
 
-[![Node Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
-[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
-[![npm](https://img.shields.io/badge/npm-glm--vision--mcp-orange)](https://www.npmjs.com/package/glm-vision-mcp)
+English · [中文](README-zh.md)
 
-A Model Context Protocol (MCP) server for Zhipu GLM Coding Plan vision capabilities. Drop-in replacement for the official `@z_ai/mcp-server` — same 8 tools, same parameter names, zero migration effort — with sensible defaults and pragmatic enhancements that stretch your Coding Plan quota further.
+</div>
 
-## TL;DR
+<h1 align="center">glm-vision-mcp</h1>
+
+<p align="center">
+  <strong>A drop-in MCP vision server for Zhipu GLM Coding&nbsp;Plan — same tools, lighter model, longer quota.</strong>
+  <br />
+  <em>glm-5v-turbo · 8 Vision Tools · Dual Platform · Smart Retry · Local Cache</em>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-4CAF50?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/MCP-black?style=flat&logo=i18next&logoColor=white" alt="MCP" />
+  <img src="https://img.shields.io/badge/Zod-3E67B1?style=flat&logo=zod&logoColor=white" alt="Zod" />
+</p>
+
+<p align="center">
+  <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white" alt="Claude Code" /></a>
+  <a href="https://opencode.ai"><img src="https://img.shields.io/badge/OpenCode-000000?style=flat&logo=openai&logoColor=white" alt="OpenCode" /></a>
+  <a href="https://github.com/features/copilot"><img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=flat&logo=github&logoColor=white" alt="GitHub Copilot" /></a>
+</p>
+
+---
+
+## Features
+
+| Feature | Description |
+|---|---|
+| 8 tools, same names | Identical tool names and parameter schemas as `@z_ai/mcp-server` — no prompt changes needed |
+| glm-5v-turbo by default | Lighter model means more calls per Coding Plan quota cycle |
+| Smart retry | 429 / 5xx / network errors retried with exponential backoff; 4xx fails immediately — saves quota |
+| Local result cache | LRU memory cache + optional disk persistence; same image + prompt skips the API call |
+| `.env` support | `dotenv` loads your key from `.env` — no need to pass it through environment variables in development |
+| Extended formats | Images: jpg, png, webp, gif, bmp, tiff. Video: mp4, mov, m4v, avi, mkv, webm, flv |
+
+## Quick Start
 
 ```bash
-# Claude Code
+# 1. Copy and edit .env
+cp .env.example .env
+# Set Z_AI_API_KEY=your_coding_plan_key
+
+# 2. Add to your MCP client
 claude mcp add glm-vision-mcp \
   --env Z_AI_API_KEY=YOUR_KEY \
   -- npx -y glm-vision-mcp
 ```
 
-Default model is **glm-5v-turbo** (lighter, faster, more calls per quota cycle). All 8 vision tools are registered with the exact same names and parameters as the official server — your agent prompts work without changes.
+## Usage
 
-## Why This Exists
-
-| | Official `@z_ai/mcp-server` | glm-vision-mcp |
-|---|---|---|
-| **Default model** | glm-4.6v | **glm-5v-turbo** |
-| **`.env` support** | No | Yes (local development) |
-| **Image formats** | jpg, png | jpg, png, webp, gif, bmp, tiff |
-| **Retry strategy** | Blind retry on all errors | Only retries 429 / 5xx / network errors |
-| **Result caching** | None | In-memory LRU + optional disk cache |
-| **Key fallback** | `ZAI_API_KEY` → `Z_AI_API_KEY` | `ZAI_MCP_API_KEY` → `Z_AI_API_KEY` → `ANTHROPIC_AUTH_TOKEN` |
-
-## Tools
-
-All 8 tools match the official server exactly (same names, same parameter schemas):
-
-| Tool | Description |
-|---|---|
-| `ui_to_artifact` | Convert UI screenshots into code, prompts, specs, or descriptions |
-| `extract_text_from_screenshot` | OCR text extraction with formatting preservation |
-| `diagnose_error_screenshot` | Diagnose error messages, stack traces, and exception screenshots |
-| `understand_technical_diagram` | Analyze architecture diagrams, flowcharts, UML, ER diagrams |
-| `analyze_data_visualization` | Extract insights, trends, and anomalies from charts and dashboards |
-| `ui_diff_check` | Compare two UI screenshots for visual regressions |
-| `analyze_image` | General-purpose image understanding (fallback) |
-| `analyze_video` | Video content analysis (MP4, MOV, M4V, up to 8MB) |
-
-## Prerequisites
-
-- Node.js >= 18
-- [Zhipu GLM Coding Plan](https://bigmodel.cn/coding-plan) API key
-
-## Quick Start
-
-### 1. Copy `.env.example` to `.env` and set your key
-
-```bash
-Z_AI_API_KEY=your_coding_plan_key
-Z_AI_MODE=ZHIPU          # ZHIPU (China) or ZAI (International)
-Z_AI_VISION_MODEL=glm-5v-turbo
-```
-
-### 2. Install & Run
-
-```bash
-npm install glm-vision-mcp
-# or run directly:
-npx glm-vision-mcp
-```
-
-## Client Configuration
+The server exposes 8 vision tools through stdio. Your MCP client handles tool discovery and invocation automatically.
 
 ### Claude Code
 
@@ -91,7 +83,7 @@ claude mcp add glm-vision-mcp \
 }
 ```
 
-### Cline / Roo Code / Generic
+### Cline / Roo Code
 
 ```json
 {
@@ -105,46 +97,82 @@ claude mcp add glm-vision-mcp \
 }
 ```
 
-## Environment Variables
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["MCP Client\n(Claude Code / OpenCode / Cline)"]
+    Server["glm-vision-mcp\n(stdio transport)"]
+    Cache["Result Cache\n(LRU + disk)"]
+    Vision["VisionService\n(unified handler)"]
+    Chat["ChatService\n(retry + backoff)"]
+    API["GLM Vision API\n(ZHIPU / ZAI)"]
+
+    Client --> Server
+    Server --> Cache
+    Cache -->|"miss"| Vision
+    Cache -->|"hit"| Server
+    Vision --> Chat
+    Chat --> API
+    API --> Vision
+```
+
+## Configuration
 
 | Variable | Default | Description |
 |---|---|---|
-| `Z_AI_API_KEY` | **Required** | Coding Plan API key |
-| `ZAI_MCP_API_KEY` | – | Fallback alias (auto-mapped to `Z_AI_API_KEY`) |
-| `Z_AI_MODE` | `ZHIPU` | `ZHIPU` = bigmodel (China), `ZAI` = z.ai (International) |
+| `Z_AI_API_KEY` | **Required** | Zhipu Coding Plan API key |
+| `ZAI_MCP_API_KEY` | — | Fallback alias (auto-mapped) |
+| `Z_AI_MODE` | `ZHIPU` | Platform: `ZHIPU` (China) or `ZAI` (International) |
 | `Z_AI_VISION_MODEL` | `glm-5v-turbo` | Vision model ID |
 | `Z_AI_VISION_MODEL_TEMPERATURE` | `0.8` | Sampling temperature |
 | `Z_AI_VISION_MODEL_TOP_P` | `0.6` | Nucleus sampling |
 | `Z_AI_VISION_MODEL_MAX_TOKENS` | `32768` | Max output tokens |
 | `Z_AI_TIMEOUT` | `300000` | Request timeout (ms) |
-| `Z_AI_RETRY_COUNT` | `2` | Max retries (only for retryable errors) |
+| `Z_AI_RETRY_COUNT` | `2` | Max retries (retryable errors only) |
 | `GLM_VISION_CACHE` | `true` | Enable result caching |
-| `GLM_VISION_CACHE_TTL` | `604800` | Cache TTL (seconds, default 7 days) |
-| `GLM_VISION_CACHE_MAX` | `100` | Max cache entries (LRU) |
-| `GLM_IMAGE_MAX_SIZE_MB` | `5` | Max image file size (MB) |
-| `GLM_VIDEO_MAX_SIZE_MB` | `8` | Max video file size (MB) |
+| `GLM_VISION_CACHE_TTL` | `604800` | Cache TTL in seconds (7 days) |
+| `GLM_VISION_CACHE_MAX` | `100` | Max LRU cache entries |
+| `GLM_IMAGE_MAX_SIZE_MB` | `5` | Max image file size |
+| `GLM_VIDEO_MAX_SIZE_MB` | `8` | Max video file size |
 
-See `.env.example` for the complete list.
+## Directory Structure
 
-## Migration from `@z_ai/mcp-server`
-
-1. Replace `@z_ai/mcp-server` with `glm-vision-mcp` in your MCP client config
-2. (Optional) Set `Z_AI_VISION_MODEL=glm-4.6v` if you want the old model — but try `glm-5v-turbo` first
-
-That's it. Tool names, parameter names, and response formats are identical.
-
-## Development
-
-```bash
-git clone https://github.com/YOUR_USER/glm-vision-mcp.git
-cd glm-vision-mcp
-npm install
-npm test              # Run tests (64 tests)
-npm run build         # Compile to dist/
-npm run dev           # Hot-reload with tsx
-npm run smoke         # End-to-end test with real API key
 ```
+src/
+├── core/              # Environment, chat, vision, file, cache services
+│   ├── environment.ts   # Dotenv + dual-platform + key fallback
+│   ├── chat-service.ts  # GLM API calls with smart retry
+│   ├── vision-service.ts  # Unified analysis orchestration
+│   ├── file-service.ts  # Validation, base64 encoding, fingerprinting
+│   └── cache.ts         # LRU + disk cache
+├── tools/
+│   ├── definitions.ts   # 8-tool data-driven definitions
+│   └── registry.ts      # Tool registration on MCP server
+├── prompts/             # 8 specialized system prompts
+├── types/               # Error type hierarchy
+└── utils/               # Logger, sanitization, validation
+tests/
+scripts/
+  └── smoke.ts           # End-to-end verification with real key
+```
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Runtime | Node.js ≥ 18 |
+| Language | TypeScript 5 |
+| Protocol | `@modelcontextprotocol/sdk` |
+| Validation | Zod |
+| Config | dotenv |
+| Build | TypeScript compiler (`tsc`) |
+| Dev | tsx (hot-reload), vitest (64 tests) |
+
+## Contributing
+
+Fork → branch → commit → open a pull request. Run `npm test` before pushing.
 
 ## License
 
-MIT
+No `LICENSE` file detected. The `package.json` declares **MIT**. Add a `LICENSE` file to clarify terms before publishing.
