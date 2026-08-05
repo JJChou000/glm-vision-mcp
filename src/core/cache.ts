@@ -34,7 +34,7 @@ export class ResultCache {
     if (!this.enabled) return undefined;
     const entry = this.mem.get(key);
     if (!entry) return undefined;
-    if (Date.now() > entry.expireAt) {
+    if (Date.now() >= entry.expireAt) {
       this.mem.delete(key);
       this.deleteOnDisk(key);
       return undefined;
@@ -97,7 +97,7 @@ export class ResultCache {
         const key = f.slice(0, -5);
         const raw = fs.readFileSync(path.join(this.dir, f), 'utf8');
         const entry = JSON.parse(raw) as CacheEntry;
-        if (Date.now() > entry.expireAt) {
+        if (Date.now() >= entry.expireAt) {
           fs.rmSync(path.join(this.dir, f), { force: true });
           continue;
         }
