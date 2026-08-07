@@ -14,7 +14,7 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "glm-vision-mcp": "./dist/index.js"
+    "glm-vision-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc && chmod 755 dist/index.js",
@@ -27,9 +27,22 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["mcp", "mcp-server", "glm", "glm-5v-turbo", "vision", "image-analysis", "zhipu", "zai", "cli"],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "glm",
+    "glm-5v-turbo",
+    "vision",
+    "image-analysis",
+    "zhipu",
+    "zai",
+    "cli"
+  ],
   "license": "MIT",
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
     "dotenv": "^16.4.5",
