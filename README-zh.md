@@ -45,8 +45,6 @@
 
 ## 快速开始
 
-> **📦 发布前说明**：本包尚未发布到 npm。在首次发布前，请把下方所有示例里的 `npx -y glm-vision-mcp` 替换为 `npx -y github:JJChou000/glm-vision-mcp`，即可从 GitHub 直接安装。
-
 ```bash
 # 1. 复制并编辑 .env
 cp .env.example .env
