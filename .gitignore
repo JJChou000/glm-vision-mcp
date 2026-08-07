@@ -1,8 +1,7 @@
 # 依赖
 node_modules/
 
-# 构建产物
-dist/
+# 构建产物（dist/ 纳入版本控制，以支持从 github 直接 npm 安装）
 build/
 
 # 环境变量与密钥（绝不入库）
