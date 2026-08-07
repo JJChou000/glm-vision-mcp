@@ -45,6 +45,8 @@ English · [中文](README-zh.md)
 
 ## Quick Start
 
+> **📦 Pre-release note**: This package is not yet published to npm. Until the first release, replace `npx -y glm-vision-mcp` with `npx -y github:JJChou000/glm-vision-mcp` in every example below to install directly from GitHub.
+
 ```bash
 # 1. Copy and edit .env
 cp .env.example .env
@@ -175,4 +177,4 @@ Fork → branch → commit → open a pull request. Run `npm test` before pushin
 
 ## License
 
-No `LICENSE` file detected. The `package.json` declares **MIT**. Add a `LICENSE` file to clarify terms before publishing.
+Released under the [MIT License](LICENSE).

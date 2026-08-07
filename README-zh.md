@@ -45,6 +45,8 @@
 
 ## 快速开始
 
+> **📦 发布前说明**：本包尚未发布到 npm。在首次发布前，请把下方所有示例里的 `npx -y glm-vision-mcp` 替换为 `npx -y github:JJChou000/glm-vision-mcp`，即可从 GitHub 直接安装。
+
 ```bash
 # 1. 复制并编辑 .env
 cp .env.example .env
@@ -175,4 +177,4 @@ Fork → 创建分支 → 提交 → 发起 Pull Request。推送前运行 `npm 
 
 ## 许可证
 
-未检测到 `LICENSE` 文件。`package.json` 声明为 **MIT**。发布前请添加 `LICENSE` 文件明确许可证条款。
+基于 [MIT 许可证](LICENSE) 发布。

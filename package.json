@@ -2,6 +2,15 @@
   "name": "glm-vision-mcp",
   "version": "0.1.0",
   "description": "智谱 GLM Coding Plan 视觉理解 MCP Server，对标官方 @z_ai/mcp-server",
+  "author": "JJChou000 (https://github.com/JJChou000)",
+  "homepage": "https://github.com/JJChou000/glm-vision-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JJChou000/glm-vision-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JJChou000/glm-vision-mcp/issues"
+  },
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -18,7 +27,7 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["mcp", "glm", "vision", "zhipu", "zai"],
+  "keywords": ["mcp", "mcp-server", "glm", "glm-5v-turbo", "vision", "image-analysis", "zhipu", "zai", "cli"],
   "license": "MIT",
   "files": ["dist", "README.md"],
   "dependencies": {
