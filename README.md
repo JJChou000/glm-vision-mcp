@@ -9,7 +9,7 @@ English · [中文](README-zh.md)
 <p align="center">
   <strong>A drop-in MCP vision server for Zhipu GLM Coding&nbsp;Plan — same tools, more advanced vision model.</strong>
   <br />
-  <em>glm-5v-turbo · 8 Vision Tools · Dual Platform · Smart Retry · Local Cache</em>
+  <em>glm-5v-turbo · 8 Vision Tools · 3 Endpoint Modes · Smart Retry · Local Cache</em>
 </p>
 
 <p align="center">
@@ -121,9 +121,9 @@ flowchart LR
 
 | Variable | Default | Description |
 |---|---|---|
-| `Z_AI_API_KEY` | **Required** | Zhipu Coding Plan API key |
+| `Z_AI_API_KEY` | **Required** | Zhipu API key (Coding Plan key or pay-as-you-go key) |
 | `ZAI_MCP_API_KEY` | — | Fallback alias (auto-mapped) |
-| `Z_AI_MODE` | `ZHIPU` | Platform: `ZHIPU` (China) or `ZAI` (International) |
+| `Z_AI_MODE` | `ZHIPU` | Endpoint mode — see [Billing Modes](#billing-modes) |
 | `Z_AI_VISION_MODEL` | `glm-5v-turbo` | Vision model ID |
 | `Z_AI_VISION_MODEL_TEMPERATURE` | `0.8` | Sampling temperature |
 | `Z_AI_VISION_MODEL_TOP_P` | `0.6` | Nucleus sampling |
@@ -136,12 +136,24 @@ flowchart LR
 | `GLM_IMAGE_MAX_SIZE_MB` | `5` | Max image file size |
 | `GLM_VIDEO_MAX_SIZE_MB` | `8` | Max video file size |
 
+## Billing Modes
+
+Choose the endpoint via `Z_AI_MODE`:
+
+| `Z_AI_MODE` | Endpoint | Billing |
+|---|---|---|
+| `ZHIPU` (default) | `https://open.bigmodel.cn/api/coding/paas/v4/` | GLM Coding Plan subscription quota |
+| `ZHIPU_API` | `https://open.bigmodel.cn/api/paas/v4/chat/completions` | Pay-as-you-go API billing |
+| `ZAI` | `https://api.z.ai/api/paas/v4/` | International z.ai platform |
+
+Use the key that matches your billing plan: a Coding Plan key with `ZHIPU`, or a pay-as-you-go API key with `ZHIPU_API`.
+
 ## Directory Structure
 
 ```
 src/
 ├── core/              # Environment, chat, vision, file, cache services
-│   ├── environment.ts   # Dotenv + dual-platform + key fallback
+│   ├── environment.ts   # Dotenv + multi-endpoint + key fallback
 │   ├── chat-service.ts  # GLM API calls with smart retry
 │   ├── vision-service.ts  # Unified analysis orchestration
 │   ├── file-service.ts  # Validation, base64 encoding, fingerprinting

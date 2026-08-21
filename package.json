@@ -1,6 +1,6 @@
 {
   "name": "glm-vision-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "智谱 GLM Coding Plan 视觉理解 MCP Server，对标官方 @z_ai/mcp-server",
   "author": "JJChou000 (https://github.com/JJChou000)",
   "homepage": "https://github.com/JJChou000/glm-vision-mcp#readme",

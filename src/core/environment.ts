@@ -72,6 +72,10 @@ export class EnvironmentService {
       if (m === 'Z_AI' || m === 'ZAI' || m === 'Z') {
         merged.Z_AI_BASE_URL = 'https://api.z.ai/api/paas/v4/';
         merged.PLATFORM_MODE = 'ZAI';
+      } else if (m === 'ZHIPU_API' || m === 'ZHIPUAPI' || m === 'API') {
+        // API 按量扣费端点（非 Coding Plan 专用端点）
+        merged.Z_AI_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4/';
+        merged.PLATFORM_MODE = 'ZHIPU_API';
       } else if (m === 'ZHIPU_AI' || m === 'ZHIPUAI' || m === 'ZHIPU' || m === 'BIGMODEL') {
         merged.Z_AI_BASE_URL = 'https://open.bigmodel.cn/api/coding/paas/v4/';
         merged.PLATFORM_MODE = 'ZHIPU';

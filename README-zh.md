@@ -9,7 +9,7 @@
 <p align="center">
   <strong>对标官方的智谱 GLM Coding&nbsp;Plan 视觉 MCP 服务器 — 工具名对齐、模型更新、视觉能力更强。</strong>
   <br />
-  <em>glm-5v-turbo · 8 个视觉工具 · 双平台 · 智能重试 · 本地缓存</em>
+  <em>glm-5v-turbo · 8 个视觉工具 · 三种端点模式 · 智能重试 · 本地缓存</em>
 </p>
 
 <p align="center">
@@ -121,9 +121,9 @@ flowchart LR
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
-| `Z_AI_API_KEY` | **必填** | 智谱 Coding Plan API Key |
+| `Z_AI_API_KEY` | **必填** | 智谱 API Key（Coding Plan key 或按量扣费 key） |
 | `ZAI_MCP_API_KEY` | — | 兜底别名（自动映射） |
-| `Z_AI_MODE` | `ZHIPU` | 平台：`ZHIPU`（国内）或 `ZAI`（国际） |
+| `Z_AI_MODE` | `ZHIPU` | 端点模式 — 见「计费模式」 |
 | `Z_AI_VISION_MODEL` | `glm-5v-turbo` | 视觉模型 ID |
 | `Z_AI_VISION_MODEL_TEMPERATURE` | `0.8` | 采样温度 |
 | `Z_AI_VISION_MODEL_TOP_P` | `0.6` | 核采样 |
@@ -136,12 +136,24 @@ flowchart LR
 | `GLM_IMAGE_MAX_SIZE_MB` | `5` | 图片文件上限 |
 | `GLM_VIDEO_MAX_SIZE_MB` | `8` | 视频文件上限 |
 
+## 计费模式
+
+通过 `Z_AI_MODE` 选择端点：
+
+| `Z_AI_MODE` | 端点 | 计费方式 |
+|---|---|---|
+| `ZHIPU`（默认） | `https://open.bigmodel.cn/api/coding/paas/v4/` | GLM Coding Plan 订阅额度 |
+| `ZHIPU_API` | `https://open.bigmodel.cn/api/paas/v4/chat/completions` | API 按量扣费 |
+| `ZAI` | `https://api.z.ai/api/paas/v4/` | 国际 z.ai 平台 |
+
+请使用与计费方式匹配的 key：`ZHIPU` 搭配 Coding Plan key，`ZHIPU_API` 搭配按量扣费 API key。
+
 ## 目录结构
 
 ```
 src/
 ├── core/              # 环境配置、API 调用、视觉服务、文件服务、缓存
-│   ├── environment.ts   # dotenv + 双平台 + key 兜底
+│   ├── environment.ts   # dotenv + 多端点模式 + key 兜底
 │   ├── chat-service.ts  # GLM API 调用 + 智能重试
 │   ├── vision-service.ts  # 统一视觉分析编排
 │   ├── file-service.ts  # 校验、base64 编码、文件指纹

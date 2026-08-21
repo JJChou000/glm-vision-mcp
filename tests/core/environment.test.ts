@@ -41,6 +41,23 @@ describe('EnvironmentService', () => {
     expect(cfg.url).toContain('open.bigmodel.cn');
   });
 
+  it('Z_AI_MODE=ZHIPU_API 使用按量扣费端点（不含 /coding/）', () => {
+    process.env.Z_AI_API_KEY = 'k';
+    process.env.Z_AI_MODE = 'ZHIPU_API';
+    const svc = EnvironmentService.getInstance();
+    const cfg = svc.getVisionConfig();
+    expect(cfg.url).toBe('https://open.bigmodel.cn/api/paas/v4/chat/completions');
+    expect(cfg.url).not.toContain('/coding/');
+    expect(svc.getPlatformMode()).toBe('ZHIPU_API');
+  });
+
+  it('Z_AI_MODE=API 等价于 ZHIPU_API', () => {
+    process.env.Z_AI_API_KEY = 'k';
+    process.env.Z_AI_MODE = 'API';
+    const cfg = EnvironmentService.getInstance().getVisionConfig();
+    expect(cfg.url).toBe('https://open.bigmodel.cn/api/paas/v4/chat/completions');
+  });
+
   it('默认模型为 glm-5v-turbo，参数取默认值', () => {
     process.env.Z_AI_API_KEY = 'k';
     const cfg = EnvironmentService.getInstance().getVisionConfig();
